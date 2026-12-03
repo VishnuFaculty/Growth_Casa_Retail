@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CASA Champions — Deposit Growth Challenge</title>
+<style>
+:root{
+  --ink:#17324d; --muted:#627387; --bg:#f4f7fb; --card:#fff;
+  --line:#dce4ed; --accent:#4a154b; --accent2:#611f69;
+  --good:#18794e; --warn:#a15c00; --bad:#b42318;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.container{max-width:1080px;margin:auto;padding:24px}
+.hero{background:linear-gradient(135deg,#4a154b,#611f69);color:white;border-radius:22px;padding:32px;box-shadow:0 14px 35px rgba(74,21,75,.2)}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,46px)}
+.hero p{margin:6px 0;opacity:.95}
+.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff55;border-radius:999px;padding:6px 11px;margin:4px 4px 0 0;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;margin-top:20px;box-shadow:0 8px 24px #17324d0d}
+.hidden{display:none!important}
+h2,h3,h4{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.container{padding:14px}}
+label{font-weight:650;font-size:14px}
+input{width:100%;padding:12px;border:1px solid #cbd6e2;border-radius:10px;font-size:16px;margin-top:6px}
+button{border:0;border-radius:11px;padding:12px 18px;font-weight:750;font-size:15px;cursor:pointer;transition:.2s}
+.primary{background:var(--accent);color:white}
+.primary:hover{background:#3a103a}
+.secondary{background:#f3e8f3;color:var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed;background:var(--muted);color:white}
+.topbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:15px}
+.progress{height:10px;background:#e8eef5;border-radius:99px;overflow:hidden}
+.progress>div{height:100%;background:var(--accent);width:0%;transition:.3s}
+.meta{color:var(--muted);font-size:14px}
+.scenario{font-size:20px;font-weight:700;margin:12px 0 22px}
+.options{display:grid;gap:12px}
+.option{background:white;border:2px solid var(--line);padding:17px;border-radius:13px;text-align:left;color:var(--ink);transition:.15s}
+.option:hover{border-color:#a673a8;background:#fcf8fc}
+.option.selected{border-color:var(--accent);background:#f3e8f3}
+.options.locked{pointer-events:none;opacity:.9}
+.feedback{padding:14px;border-radius:12px;background:#fcf8fc;border-left:4px solid var(--accent);margin-top:8px}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(23,50,77,.8);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px}
+.modal-content{background:white;border-radius:16px;padding:24px;max-width:700px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.3);animation:popIn .3s cubic-bezier(.175,.885,.32,1.275);max-height:90vh;overflow-y:auto}
+@keyframes popIn{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:800px){.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.kpis{grid-template-columns:1fr}}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fbfdff}
+.kpi .num{font-size:28px;font-weight:800}
+.bars{display:grid;gap:15px}
+.barrow{display:grid;grid-template-columns:180px 1fr 55px;gap:10px;align-items:center}
+@media(max-width:600px){.barrow{grid-template-columns:115px 1fr 45px}}
+.bar{height:18px;background:#e7edf4;border-radius:99px;overflow:hidden}
+.fill{height:100%;background:var(--accent2);border-radius:99px}
+.interpret{padding:16px;border-radius:14px;background:#fcf8fc;margin-top:15px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.small{font-size:13px;color:var(--muted)}
+.print{float:right}
+.level{display:inline-block;padding:7px 12px;border-radius:999px;background:#f3e8f3;font-weight:800;color:var(--accent)}
+@media print{body{background:white}.hero{box-shadow:none}.no-print{display:none!important}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="container">
+<section class="hero">
+  <div class="badge">Retail Deposit Growth Simulation</div>
+  <div class="badge">40 CASA Decisions</div>
+  <div class="badge">5-Option Challenge</div>
+  <div class="badge">Branch War Room</div>
+  <h1>CASA Champions</h1>
+  <p><strong>The Deposit Growth Decision Challenge</strong></p>
+  <p>Step into the shoes of a Branch Manager. Grow quality retail deposits, build active customer relationships, reduce dependence on bulk deposits, and improve branch economics — one decision at a time.</p>
+</section>
+
+<section id="intro" class="card">
+  <h2>Welcome to the CASA Champions Challenge</h2>
+  <p>You are taking charge of a branch where deposit growth is under pressure. Your job is not simply to chase balances. You must identify the right customers, match them to the right proposition, deepen relationships and build sustainable CASA.</p>
+  <p><strong>Choose the action you would genuinely take.</strong> Your answer locks immediately and you will receive feedback comparing your decision with the strongest CASA-growth approach.</p>
+  <div class="grid">
+    <div><label>Participant Name<input id="name" placeholder="Enter name"></label></div>
+    <div><label>Branch / Team<input id="branch" placeholder="e.g., Bengaluru Urban Branch"></label></div>
+  </div>
+  <div class="card" style="margin-top:18px;background:#fbf9fc">
+    <h3>Your CASA Champion Evaluation Pillars</h3>
+    <div class="grid">
+      <div><strong>Customer Segmentation</strong><br><span class="small">Identifying the right customer group and understanding its needs.</span></div>
+      <div><strong>Product Matchmaking</strong><br><span class="small">Choosing the most relevant deposit proposition for the customer.</span></div>
+      <div><strong>CASA Strategy</strong><br><span class="small">Growing low-cost deposits while building a broader active customer base.</span></div>
+      <div><strong>Relationship Deepening</strong><br><span class="small">Using service, digital channels and cross-sell to increase customer engagement.</span></div>
+      <div><strong>Commercial Judgement</strong><br><span class="small">Balancing deposit growth, customer value, sustainability and branch economics.</span></div>
+      <div><strong>Execution</strong><br><span class="small">Turning opportunities into practical branch actions and measurable outcomes.</span></div>
+    </div>
+  </div>
+  <button class="primary" style="margin-top:20px" onclick="startGame()">Enter the CASA War Room →</button>
+</section>
+
+<section id="game" class="card hidden">
+  <div class="topbar">
+    <div><strong id="qnum">Decision 1 of 40</strong><span class="meta" id="dimensionHint"></span></div>
+    <div class="meta" id="pct">3%</div>
+  </div>
+  <div class="progress"><div id="progressFill"></div></div>
+  <div id="levelBadge" style="margin-top:14px"></div>
+  <div class="scenario" id="scenario"></div>
+  <div class="options" id="options"></div>
+  <div class="actions no-print">
+    <button class="primary" id="nextBtn" onclick="nextQuestion()" disabled>Choose an option to continue</button>
+  </div>
+</section>
+
+<section id="results" class="hidden">
+  <div class="card">
+    <button class="secondary print no-print" onclick="window.print()">Print / Save PDF</button>
+    <h2 id="resultTitle">Your CASA Champion Profile</h2>
+    <p id="resultSub"></p>
+    <div class="kpis">
+      <div class="kpi"><div class="small">Overall Score</div><div class="num" id="overall">—</div></div>
+      <div class="kpi"><div class="small">Decision Quality</div><div class="num" id="quality">—</div></div>
+      <div class="kpi"><div class="small">CASA Level</div><div class="num" id="level" style="font-size:19px">—</div></div>
+      <div class="kpi"><div class="small">CASA Points</div><div class="num" id="points">—</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>CASA Champion Scorecard</h3>
+    <div class="bars" id="bars"></div>
+  </div>
+
+  <div class="card">
+    <h3>What your profile reveals</h3>
+    <div id="interpretations"></div>
+  </div>
+
+  <div class="card">
+    <h3>Decision-by-decision review</h3>
+    <table>
+      <thead><tr><th>#</th><th>Challenge</th><th>Your Decision</th><th>Signal</th></tr></thead>
+      <tbody id="review"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Your Branch Manager Challenge</h3>
+    <p id="finalChallenge"></p>
+  </div>
+
+  <div class="card no-print">
+    <button class="primary" onclick="restart()">Restart Challenge</button>
+  </div>
+</section>
+</div>
+
+<div id="modalOverlay" class="modal-overlay hidden">
+<div class="modal-content">
+  <h3>CASA Decision Analysis</h3>
+  <p style="margin-top:15px;margin-bottom:5px;color:var(--muted);font-size:14px;text-transform:uppercase;font-weight:700">Your Choice</p>
+  <div id="modalSelectedOpt" style="font-size:15px;margin-bottom:8px"></div>
+  <div id="modalFeedback" class="feedback" style="background:#f4f7fb;border-left-color:var(--muted)"></div>
+  <hr style="border:none;border-top:1px solid var(--line);margin:20px 0">
+  <p style="margin-top:15px;margin-bottom:5px;color:var(--accent);font-size:14px;text-transform:uppercase;font-weight:700">The CASA Champion Approach</p>
+  <div id="modalBestOpt" style="font-size:15px;margin-bottom:8px"></div>
+  <div id="modalBestFeedback" class="feedback"></div>
+  <button class="secondary" style="width:100%;margin-top:24px;padding:14px;font-size:16px" onclick="closeModal()">Close & Continue →</button>
+</div>
+</div>
+
+<script>
+const dimensions=[
+"Customer Segmentation",
+"Product Matchmaking",
+"CASA Strategy",
+"Relationship Deepening",
+"Commercial Judgement",
+"Execution"
+];
+
+const questions=[
+{
+level:1,points:10,
+scenario:"Your branch has a strong loan book but CASA growth has been flat for months. What should be your primary strategic focus?",
+options:[
+"Increase dependence on a few large bulk deposits because they can be mobilised quickly.",
+"Grow CASA and active customers through targeted retail relationships and relevant propositions.",
+"Stop pursuing deposits until lending targets are achieved.",
+"Offer the same savings proposition to every customer to simplify sales.",
+"Focus only on year-end balance-sheet reporting."
+],
+best:1,
+feedback:[
+"Fast balance growth can create concentration and funding dependence rather than a sustainable retail franchise.",
+"Correct. CASA growth plus a larger active customer base supports lower-cost funding, stronger relationships and better branch economics.",
+"Deposit mobilisation and lending growth are not mutually exclusive; a healthy liability franchise supports the asset side.",
+"Uniform propositions miss the opportunity created by customer segmentation.",
+"Reporting measures performance; it does not create the underlying customer relationships."
+]
+},
+{
+level:1,points:10,
+scenario:"A branch team member says, 'CASA is just another deposit target.' What is the strongest response?",
+options:[
+"Agree, because only the closing balance matters.",
+"Explain that CASA is about low-cost funds, active relationships and the ability to deepen customer value.",
+"Tell them CASA should be ignored if bulk deposits are available.",
+"Ask them to focus only on current accounts.",
+"Replace the target with a transaction-count target."
+],
+best:1,
+feedback:[
+"A closing balance alone misses the economics and relationship value behind CASA.",
+"Correct. The objective is not simply a number; it is a stronger, more active and lower-cost customer funding base.",
+"Bulk deposits can be useful, but the strategy is specifically to strengthen sustainable retail funding.",
+"CASA includes savings and current account balances, not only current accounts.",
+"Transactions are useful indicators of engagement but do not replace the funding objective."
+]
+},
+{
+level:1,points:10,
+scenario:"Which combination best captures the four objectives of the session?",
+options:[
+"CASA growth, reduce bulk-deposit dependence, improve NIM scope, increase active customers.",
+"Loan growth, branch relocation, staff reduction, ATM expansion.",
+"Bulk deposits, higher charges, fewer customers, lower service levels.",
+"Only savings-account growth and fee income.",
+"Digital activation, loan recovery, audit closure, branch renovation."
+],
+best:0,
+feedback:[
+"Correct. This combination directly reflects the session objectives.",
+"The items may be useful operational goals, but they are not the stated four objectives.",
+"This moves in the opposite direction of a sustainable retail-deposit strategy.",
+"Savings growth matters, but the objective is broader than one product and fee income.",
+"These may be branch priorities at times, but they do not capture the session's four objectives."
+]
+},
+{
+level:1,points:10,
+scenario:"A new Branch Manager asks why CASA is strategically important. Which answer is strongest?",
+options:[
+"Because CASA always earns the highest interest for the customer.",
+"Because CASA can reduce the bank's overall cost of funds and support interest-margin improvement.",
+"Because CASA eliminates the need for term deposits.",
+"Because CASA guarantees higher lending rates.",
+"Because CASA removes all funding risk."
+],
+best:1,
+feedback:[
+"CASA is not defined by paying the highest interest to customers.",
+"Correct. Higher CASA can lower overall funding cost and create scope to improve interest margins and competitive lending.",
+"CASA complements rather than completely replaces other deposit products.",
+"CASA can support competitive pricing; it does not guarantee higher lending rates.",
+"No single funding source eliminates all funding risk."
+]
+},
+{
+level:1,points:10,
+scenario:"Your branch wants to identify a retail deposit opportunity. Which customer group is most directly aligned with the CASA growth strategy?",
+options:[
+"Customers who have no banking relationship and refuse contact.",
+"Salary account customers with regular monthly income.",
+"Only customers seeking large loans.",
+"Only customers who already maintain bulk deposits.",
+"Customers who use no banking service at all."
+],
+best:1,
+feedback:[
+"Unengaged prospects may be opportunities, but they are not the clearest immediate retail-deposit segment.",
+"Correct. Salary customers provide recurring income flows and strong potential for active banking relationships.",
+"Loan demand alone does not identify a deposit opportunity.",
+"Bulk depositors are not the core retail-CASA growth opportunity.",
+"Without engagement, the branch has little basis for relationship deepening."
+]
+},
+{
+level:1,points:10,
+scenario:"What is the threshold identified in the session for a Bulk Deposit?",
+options:[
+"₹50 lakh and above",
+"₹1 crore and above",
+"₹2 crore and above",
+"₹3 crore and above",
+"₹5 crore and above"
+],
+best:3,
+feedback:[
+"The session threshold is higher than ₹50 lakh.",
+"The session identifies a higher threshold.",
+"The session threshold is ₹3 crore, not ₹2 crore.",
+"Correct. The session identifies ₹3 crore and above as the Bulk Deposit threshold.",
+"The stated session threshold is lower than ₹5 crore."
+]
+},
+{
+level:1,points:10,
+scenario:"A branch is over-dependent on a handful of large deposits. Which response best supports the session objective?",
+options:[
+"Replace each large depositor with one even larger depositor.",
+"Build multiple retail relationships across salary, women, pensioner, professional and other relevant segments.",
+"Stop all deposit acquisition.",
+"Offer the same product to every existing customer.",
+"Move all balances into one premium account."
+],
+best:1,
+feedback:[
+"That increases concentration rather than reducing it.",
+"Correct. A diversified retail relationship base creates more sustainable CASA growth.",
+"Stopping acquisition does not solve concentration.",
+"Customer segmentation is specifically more effective than a one-size-fits-all approach.",
+"Product consolidation is not the same as customer-base diversification."
+]
+},
+{
+level:1,points:10,
+scenario:"Which activity is NOT a sensible CASA-growth strategy from the session?",
+options:[
+"Customer segmentation",
+"Customized products",
+"WhatsApp/social-media presence",
+"Digital/mobile banking and e-services",
+"Eliminating digital banking"
+],
+best:4,
+feedback:[
+"Segmentation helps the branch target needs more precisely.",
+"Customized propositions can improve relevance and conversion.",
+"Digital/social channels can support awareness and engagement.",
+"Digital and e-services are explicitly part of the strategy.",
+"Correct. Eliminating digital banking would work against the stated strategy."
+]
+},
+{
+level:1,points:10,
+scenario:"A customer says, 'I will move my salary account only if banking is convenient.' What should the branch emphasize?",
+options:[
+"Only the interest rate.",
+"Convenience, digital access, service quality and a proposition matched to the customer's needs.",
+"Only the branch's physical location.",
+"Only a one-time gift.",
+"Only the number of forms required."
+],
+best:1,
+feedback:[
+"Rate can matter, but it is not the only driver of a salary relationship.",
+"Correct. Convenience, digital access and relevant service are central to relationship acquisition and retention.",
+"Location is only one part of convenience.",
+"A one-time gift may attract attention but does not build a durable relationship.",
+"Forms are an operational detail, not the customer proposition."
+]
+},
+{
+level:1,points:10,
+scenario:"Which statement best describes an 'active customer' for this exercise?",
+options:[
+"A customer who opened an account years ago and never uses it.",
+"A customer who maintains a relationship and actively uses banking services.",
+"A customer who has only received a marketing message.",
+"A customer who has only one dormant account.",
+"A customer who has never interacted with the bank."
+],
+best:1,
+feedback:[
+"An unused account is not the strongest evidence of an active relationship.",
+"Correct. The strategy is to build active, engaged customer relationships.",
+"Marketing contact alone does not create an active banking relationship.",
+"Dormancy signals the opposite of active engagement.",
+"A non-customer cannot yet be an active customer of the branch."
+]
+},
+
+{
+level:2,points:15,
+scenario:"A branch officer says, 'We should sell the same savings account to everyone because it is easier.' What is your response?",
+options:[
+"Agree because standardisation always produces better CASA.",
+"Segment customers and offer customized solutions based on their needs and characteristics.",
+"Stop selling savings accounts.",
+"Focus only on customers with the highest balances.",
+"Ask customers to choose products without any guidance."
+],
+best:1,
+feedback:[
+"Operational simplicity is useful, but customer needs differ.",
+"Correct. Segmentation and customized propositions are central to effective retail-deposit growth.",
+"That would remove a major CASA opportunity.",
+"Focusing only on large balances recreates concentration risk.",
+"Customers benefit from informed guidance and relevant solutions."
+]
+},
+{
+level:2,points:15,
+scenario:"A 35-year-old woman wants a savings relationship and may also need loans and insurance later. Which proposition is the strongest match from the session?",
+options:[
+"Union Samman",
+"Union Samriddhi",
+"Union Udaan",
+"SBHNI Prime",
+"Elite Salary Account"
+],
+best:1,
+feedback:[
+"Union Samman is the pensioner proposition.",
+"Correct. Union Samriddhi is designed for individual women aged 18+ and can support broader relationship building.",
+"Union Udaan is the professional proposition.",
+"SBHNI Prime is a high-balance proposition.",
+"Elite Salary Account is designed for customers with net salary of ₹1.8 lakh+ per month."
+]
+},
+{
+level:2,points:15,
+scenario:"A retired customer receives a regular pension through the bank. Which proposition should the officer investigate first?",
+options:[
+"Union Samriddhi",
+"Union Udaan",
+"Union Samman",
+"SB Premium",
+"Elite Salary Account"
+],
+best:2,
+feedback:[
+"Union Samriddhi is for individual women aged 18+.",
+"Union Udaan is designed for professionals.",
+"Correct. Union Samman is the pensioner proposition.",
+"SB Premium is a savings proposition but not the dedicated pensioner proposition.",
+"Elite Salary Account is for high-net-salary customers."
+]
+},
+{
+level:2,points:15,
+scenario:"A registered professional aged 32 wants a dedicated banking relationship. Which proposition best fits?",
+options:[
+"Union Samman",
+"Union Samriddhi",
+"Union Udaan",
+"SBHNI Prime",
+"Salary Classic"
+],
+best:2,
+feedback:[
+"Union Samman is for pensioners.",
+"Union Samriddhi is the women-focused proposition.",
+"Correct. Union Udaan is designed for eligible professionals with valid registration and an entry age of 21–40.",
+"SBHNI Prime is a high-balance savings proposition.",
+"Salary Classic is a salary-account tier."
+]
+},
+{
+level:2,points:15,
+scenario:"Your branch has a growing young digital customer segment. Which action is most aligned with the session?",
+options:[
+"Reduce mobile and e-service promotion.",
+"Strengthen mobile banking, e-services and digital awareness.",
+"Only print more passbooks.",
+"Stop using social media.",
+"Ask customers to visit the branch for every transaction."
+],
+best:1,
+feedback:[
+"That would weaken the digital engagement opportunity.",
+"Correct. Mobile/e-services and digital awareness are explicitly part of the growth strategy.",
+"Passbooks do not address the broader digital opportunity.",
+"Social channels can support awareness and engagement.",
+"Forcing branch visits works against convenience."
+]
+},
+{
+level:2,points:15,
+scenario:"The branch has almost no budget for a new campaign. What is a low-cost awareness channel mentioned in the session?",
+options:[
+"WhatsApp Status and social-media advertising.",
+"Only newspaper front-page advertisements.",
+"Only large outdoor billboards.",
+"Only paid television campaigns.",
+"Only printed annual reports."
+],
+best:0,
+feedback:[
+"Correct. WhatsApp and social media can provide low-cost, targeted awareness.",
+"Large newspaper campaigns may be costly and less targeted.",
+"Billboards are generally less targeted and can be expensive.",
+"Television campaigns require significant spend.",
+"Annual reports are not a primary acquisition channel."
+]
+},
+{
+level:2,points:15,
+scenario:"A customer already has a savings account but keeps a large idle balance elsewhere. What is the strongest relationship approach?",
+options:[
+"Ask them to close all other bank accounts immediately.",
+"Identify their needs and cross-sell relevant products/services that deepen the relationship.",
+"Offer an unrelated product without asking questions.",
+"Ignore the opportunity because they are already a customer.",
+"Tell them only about the branch's targets."
+],
+best:1,
+feedback:[
+"Customers should not be pressured to close other relationships.",
+"Correct. Needs-based cross-sell and relationship deepening are stronger than product pushing.",
+"Unrelated selling reduces relevance.",
+"Existing customers are often a valuable source of relationship-deepening opportunities.",
+"Internal targets are not the customer proposition."
+]
+},
+{
+level:2,points:15,
+scenario:"Your team wants to run an employee competition to boost retail deposits. What makes the competition most useful?",
+options:[
+"Reward only the employee who brings the single largest balance.",
+"Reward sustainable customer acquisition, active relationships and quality deposit growth.",
+"Reward only the number of forms collected.",
+"Reward only one product regardless of customer need.",
+"Reward balances even if the accounts remain inactive."
+],
+best:1,
+feedback:[
+"That can encourage concentration rather than broad retail growth.",
+"Correct. Incentives should reinforce the behaviours and outcomes the branch actually wants.",
+"Forms are activity, not necessarily business value.",
+"One-product focus can lead to poor customer-product fit.",
+"Inactive balances do not deliver the intended relationship value."
+]
+},
+{
+level:2,points:15,
+scenario:"A customer says, 'I only want a bank that makes my life easier.' Which branch capability should be highlighted?",
+options:[
+"Longer forms and more branch visits.",
+"Customer service plus mobile/e-services and convenient transaction channels.",
+"Only the branch's furniture and décor.",
+"Only a higher minimum balance.",
+"Only printed statements."
+],
+best:1,
+feedback:[
+"These create friction rather than convenience.",
+"Correct. Service and convenient digital channels directly support the customer's need.",
+"Physical appearance may help, but it is not the core proposition.",
+"A higher minimum balance does not make banking easier.",
+"Printed statements alone do not provide modern convenience."
+]
+},
+{
+level:2,points:15,
+scenario:"Which example best demonstrates customer segmentation?",
+options:[
+"Giving every customer exactly the same sales pitch.",
+"Separating customers by needs and characteristics and tailoring propositions accordingly.",
+"Calling only the largest account holders.",
+"Offering only one product all year.",
+"Stopping customer profiling."
+],
+best:1,
+feedback:[
+"That is the opposite of segmentation.",
+"Correct. Segmentation helps the branch match needs, products and communication.",
+"Balance alone is too narrow a segmentation basis.",
+"One product does not address different customer needs.",
+"Profiling and understanding customer needs are important to targeted growth."
+]
+},
+
+{
+level:3,points:20,
+scenario:"A customer has an average gross salary of ₹80,000 over the last three months. Which Salary Account tier fits the session criteria?",
+options:[
+"Classic",
+"Executive",
+"Premier",
+"Elite Salary",
+"Union Udaan"
+],
+best:2,
+feedback:[
+"Classic is for gross salary below ₹25,000.",
+"Executive is for ₹25,000–₹74,999.",
+"Correct. Premier is for gross salary of ₹75,000 and above.",
+"Elite Salary is based on net salary of ₹1.8 lakh+ per month.",
+"Union Udaan is a professional proposition."
+]
+},
+{
+level:3,points:20,
+scenario:"A salary customer has a gross salary average of ₹50,000 over the last three months. Which tier applies?",
+options:[
+"Classic",
+"Executive",
+"Premier",
+"Elite Salary",
+"SB Premium"
+],
+best:1,
+feedback:[
+"Classic is below ₹25,000.",
+"Correct. Executive covers ₹25,000–₹74,999.",
+"Premier starts at ₹75,000.",
+"Elite Salary is for net salary of ₹1.8 lakh+ per month.",
+"SB Premium is not the salary-tier classification."
+]
+},
+{
+level:3,points:20,
+scenario:"What is the QAB for the Salary Account tiers Classic, Executive and Premier in the session?",
+options:[
+"₹5,000",
+"₹10,000",
+"₹15,000",
+"₹25,000",
+"Nil"
+],
+best:4,
+feedback:[
+"The stated QAB is not ₹5,000.",
+"The stated QAB is not ₹10,000.",
+"The stated QAB is not ₹15,000.",
+"The stated QAB is not ₹25,000.",
+"Correct. The session states QAB Nil for the Salary Account tiers."
+]
+},
+{
+level:3,points:20,
+scenario:"A high-earning executive has net salary of ₹1.8 lakh+ per month and wants a premium salary relationship. Which proposition should you consider?",
+options:[
+"Salary Classic",
+"Union Samman",
+"Elite Salary Account",
+"Union Samriddhi",
+"SB Premium"
+],
+best:2,
+feedback:[
+"Classic is for a lower gross-salary tier.",
+"Union Samman is the pensioner proposition.",
+"Correct. Elite Salary Account is designed for net salary of ₹1.8 lakh+ per month.",
+"Union Samriddhi is the women-focused proposition.",
+"SB Premium is a savings proposition."
+]
+},
+{
+level:3,points:20,
+scenario:"Which feature is specifically associated with the Elite Salary Account in the session?",
+options:[
+"QAB of ₹1 crore",
+"Only branch-based transactions",
+"Temporary overdraft linked to salary",
+"Mandatory weekly sweep",
+"Professional registration requirement"
+],
+best:2,
+feedback:[
+"The stated Elite Salary features do not specify a ₹1 crore QAB.",
+"The proposition includes convenience and digital/service benefits, not only branch transactions.",
+"Correct. Temporary overdraft linked to salary is one of the stated features.",
+"Weekly sweep belongs to a Flexi Deposit structure, not Elite Salary.",
+"Professional registration is associated with Union Udaan."
+]
+},
+{
+level:3,points:20,
+scenario:"A customer wants a savings account with QAB of ₹15,000. Which proposition is the direct match?",
+options:[
+"SB Premium",
+"SBHNI",
+"SBHNI Prime",
+"Union Udaan",
+"Salary Classic"
+],
+best:0,
+feedback:[
+"Correct. SB Premium has QAB ₹15,000.",
+"SBHNI has QAB ₹1,00,000.",
+"SBHNI Prime requires minimum QAB ₹10,00,000.",
+"Union Udaan has QAB ₹10,000.",
+"Salary Classic has QAB Nil."
+]
+},
+{
+level:3,points:20,
+scenario:"Which QAB is stated for SBHNI?",
+options:[
+"₹15,000",
+"₹25,000",
+"₹50,000",
+"₹75,000",
+"₹1,00,000"
+],
+best:4,
+feedback:[
+"That is the SB Premium QAB.",
+"The stated SBHNI QAB is higher.",
+"The stated SBHNI QAB is higher.",
+"₹75,000 is associated with the SBNFD minimum SB balance.",
+"Correct. SBHNI has QAB ₹1,00,000."
+]
+},
+{
+level:3,points:20,
+scenario:"A customer can comfortably maintain ₹10 lakh QAB and wants premium savings benefits. Which proposition fits best?",
+options:[
+"SB Premium",
+"SBHNI",
+"SBHNI Prime",
+"Union Samman SBSM1",
+"Salary Executive"
+],
+best:2,
+feedback:[
+"SB Premium has a lower QAB threshold.",
+"SBHNI is ₹1,00,000 QAB.",
+"Correct. SBHNI Prime requires minimum QAB of ₹10,00,000 and offers premium benefits.",
+"Union Samman is a pensioner proposition.",
+"Salary Executive is a salary tier."
+]
+},
+{
+level:3,points:20,
+scenario:"A registered professional aged 28 asks about the QAB for Union Udaan. What should the officer state?",
+options:[
+"Nil",
+"₹10,000",
+"₹15,000",
+"₹75,000",
+"₹1,00,000"
+],
+best:1,
+feedback:[
+"Union Udaan has a stated QAB requirement.",
+"Correct. Union Udaan QAB is ₹10,000.",
+"₹15,000 is the stated QAB for SB Premium.",
+"₹75,000 is associated with the SBNFD minimum SB balance.",
+"₹1,00,000 is the stated QAB for SBHNI."
+]
+},
+
+{
+level:4,points:25,
+scenario:"An HNI customer is comfortable maintaining ₹10 lakh QAB. Which option is the strongest product match?",
+options:[
+"Salary Executive",
+"Union Udaan",
+"SBHNI Prime",
+"Union Samman SBSM1",
+"SB Premium"
+],
+best:2,
+feedback:[
+"Salary Executive is based on salary, not HNI balance.",
+"Union Udaan is for eligible professionals and has QAB ₹10,000.",
+"Correct. SBHNI Prime requires minimum QAB ₹10,00,000 and provides premium benefits.",
+"Union Samman is for pensioners.",
+"SB Premium has QAB ₹15,000."
+]
+},
+{
+level:4,points:25,
+scenario:"A pensioner receives net pension of ₹60,000 per month through the bank. Which Union Samman variant fits?",
+options:[
+"SBSM1",
+"SBSM2",
+"Union Samriddhi",
+"Union Udaan",
+"Elite Salary"
+],
+best:1,
+feedback:[
+"SBSM1 is for net pension credit up to ₹50,000 per month.",
+"Correct. SBSM2 is for net pension above ₹50,000 per month.",
+"Union Samriddhi is the women-focused proposition.",
+"Union Udaan is for professionals.",
+"Elite Salary is for high-net-salary customers."
+]
+},
+{
+level:4,points:25,
+scenario:"Which customer is eligible for Union Samriddhi based on the session criteria?",
+options:[
+"A 17-year-old girl with no account",
+"A woman aged 18+ as an individual customer",
+"A male professional aged 35",
+"A pensioner receiving ₹60,000 monthly pension",
+"A corporate entity"
+],
+best:1,
+feedback:[
+"The stated age criterion is 18+.",
+"Correct. Union Samriddhi is for individual women aged 18+.",
+"Union Udaan is the professional proposition.",
+"Union Samman is the pensioner proposition.",
+"Union Samriddhi is an individual women-focused proposition."
+]
+},
+{
+level:4,points:25,
+scenario:"Your branch has ₹25 crore of deposits but most growth came from a few large accounts. What is the best next move?",
+options:[
+"Celebrate the result and stop retail acquisition.",
+"Build multiple retail relationships across relevant segments to diversify and strengthen CASA.",
+"Replace the customers with even larger depositors.",
+"Move all balances into term deposits.",
+"Reduce customer-service activity to cut costs."
+],
+best:1,
+feedback:[
+"Headline deposits can hide concentration risk and weak retail franchise development.",
+"Correct. The objective is a broader, active retail customer base and more sustainable CASA.",
+"Larger concentration does not solve the underlying issue.",
+"Term deposits do not address the stated goal of strengthening retail CASA.",
+"Service is a key component of relationship deepening."
+]
+},
+{
+level:4,points:25,
+scenario:"A customer has surplus savings, wants liquidity, but is also interested in earning term-deposit returns on idle funds. Which solution should you investigate?",
+options:[
+"Union Samman",
+"SB Flexi Deposit Scheme",
+"Union Samriddhi",
+"Salary Classic",
+"Only a cash deposit machine"
+],
+best:1,
+feedback:[
+"Union Samman is for pensioners.",
+"Correct. The SB Flexi Deposit Scheme is designed around sweep mechanisms between savings and term deposits.",
+"Union Samriddhi is a women-focused proposition.",
+"Salary Classic is a salary tier.",
+"A cash deposit machine is a channel, not the product solution."
+]
+},
+{
+level:4,points:25,
+scenario:"Under SBNFD, what minimum SB balance is stated before the sweep structure applies?",
+options:[
+"₹25,000",
+"₹50,000",
+"₹75,000",
+"₹1,00,000",
+"₹10,00,000"
+],
+best:2,
+feedback:[
+"The stated minimum is higher.",
+"The stated minimum is higher.",
+"Correct. SBNFD states a minimum SB balance of ₹75,000.",
+"₹1,00,000 is not the stated SBNFD minimum.",
+"₹10 lakh is associated with the SBNFP structure."
+]
+},
+{
+level:4,points:25,
+scenario:"A customer wants to use a sweep facility with a minimum SB balance of ₹10 lakh and weekly sweep mechanics. Which scheme should the officer examine?",
+options:[
+"SBNFD",
+"SBNFP",
+"SB Premium",
+"SBHNI",
+"Union Udaan"
+],
+best:1,
+feedback:[
+"SBNFD states a minimum SB balance of ₹75,000 and daily sweep.",
+"Correct. SBNFP states a minimum SB balance of ₹10,00,000 and weekly sweep.",
+"SB Premium is a savings proposition, not the sweep structure.",
+"SBHNI is a high-balance savings proposition.",
+"Union Udaan is the professional proposition."
+]
+},
+{
+level:4,points:25,
+scenario:"An existing customer maintains a savings account but has salary, insurance and investment needs elsewhere. What is the best branch response?",
+options:[
+"Ignore the customer because the savings account already exists.",
+"Map the customer's needs and offer relevant products/services to deepen the relationship.",
+"Push every product at once without asking questions.",
+"Ask the customer to close relationships with other institutions.",
+"Only discuss the branch's monthly target."
+],
+best:1,
+feedback:[
+"Existing customers can be valuable relationship-deepening opportunities.",
+"Correct. Needs-based cross-sell is more sustainable than product pushing.",
+"Unstructured product pushing can damage trust.",
+"The branch should compete through value, not pressure to close other relationships.",
+"Internal targets are not the customer's need."
+]
+},
+{
+level:4,points:25,
+scenario:"A competitor offers an HNI customer an attractive rate. What should your team do?",
+options:[
+"Immediately match any rate regardless of economics.",
+"Tell the customer the competitor is wrong.",
+"Demonstrate the broader value proposition and relevant banking benefits, then tailor the solution.",
+"Stop speaking to the customer.",
+"Offer unrelated products to distract them."
+],
+best:2,
+feedback:[
+"Price matching without considering economics can damage profitability.",
+"Negative selling is not a strong relationship strategy.",
+"Correct. Compete on total relationship value, relevant benefits and customer needs.",
+"Walking away abandons a valuable relationship opportunity.",
+"Unrelated selling does not address the customer's concern."
+]
+},
+{
+level:4,points:25,
+scenario:"Which combination represents the strongest overall CASA-growth playbook?",
+options:[
+"One large deposit, one product, one channel.",
+"Customer segmentation, customized products, multiple channels and strong service.",
+"Only higher interest rates.",
+"Only employee incentives.",
+"Only digital advertising."
+],
+best:1,
+feedback:[
+"A single-source strategy creates concentration and limited relationship depth.",
+"Correct. The session brings together segmentation, tailored propositions, channels and service.",
+"Rates alone do not create a durable customer relationship.",
+"Incentives can support execution but are not the whole strategy.",
+"Advertising creates awareness but does not replace product, service and relationship execution."
+]
+},
+{
+level:4,points:25,
+scenario:"FINAL BOSS: You meet three prospects — a young salary customer, an executive with ₹1.8 lakh+ net salary, and an HNI able to maintain ₹10 lakh QAB. What is the strongest strategy?",
+options:[
+"Offer all three the same standard savings account.",
+"Focus only on the HNI because the balance is largest.",
+"Match each customer to the appropriate proposition and deepen each relationship.",
+"Offer only the highest-interest product to all three.",
+"Ask all three to open current accounts instead."
+],
+best:2,
+feedback:[
+"One-size-fits-all ignores the customer propositions available in the session.",
+"That creates concentration and misses the value of salary and relationship-based CASA growth.",
+"Correct. Match the young salary customer, Elite Salary customer and HNI to relevant propositions, then deepen the relationships.",
+"The highest rate is not automatically the best customer proposition.",
+"Current accounts may be relevant in some cases but do not solve this three-segment matching challenge."
+]
+}
+];
+
+let current=0, answers=new Array(questions.length).fill(null), participant="", branch="";
+
+function startGame(){
+  participant=document.getElementById("name").value.trim() || "CASA Champion";
+  branch=document.getElementById("branch").value.trim() || "Branch War Room";
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q=questions[current];
+  const order=[0,1,2,3,4];
+  let seed=7919*(current+1);
+  for(let i=order.length-1;i>0;i--){
+    seed=(seed*9301+49297)%233280;
+    const j=Math.floor((seed/233280)*(i+1));
+    [order[i],order[j]]=[order[j],order[i]];
+  }
+  q._displayOrder=order;
+
+  document.getElementById("qnum").textContent=`Decision ${current+1} of ${questions.length}`;
+  document.getElementById("pct").textContent=`${Math.round((current+1)/questions.length*100)}%`;
+  document.getElementById("progressFill").style.width=`${(current+1)/questions.length*100}%`;
+  document.getElementById("scenario").textContent=q.scenario;
+  document.getElementById("dimensionHint").textContent="  •  Choose the action you would take";
+
+  const labels=["Level 1 — CASA Explorer","Level 2 — Customer Hunter","Level 3 — Product Master","Level 4 — CASA Champion"];
+  document.getElementById("levelBadge").innerHTML=`<span class="level">${labels[q.level-1]} • ${q.points} points</span>`;
+
+  const wrap=document.getElementById("options");
+  wrap.innerHTML=""; wrap.classList.remove("locked");
+  const nextBtn=document.getElementById("nextBtn");
+  nextBtn.disabled=true;
+  nextBtn.textContent="Choose an option to continue";
+
+  order.forEach((actualIndex,displayIndex)=>{
+    const b=document.createElement("button");
+    b.className="option";
+    b.innerHTML=`<strong>${String.fromCharCode(65+displayIndex)}.</strong> ${q.options[actualIndex]}`;
+    b.onclick=()=>selectAnswer(actualIndex);
+    wrap.appendChild(b);
+  });
+}
+
+function selectAnswer(i){
+  if(answers[current]!==null)return;
+  answers[current]=i;
+  const wrap=document.getElementById("options");
+  wrap.classList.add("locked");
+  const q=questions[current];
+  const displayIndex=q._displayOrder.indexOf(i);
+  wrap.children[displayIndex].classList.add("selected");
+
+  const bestIndex=q.best;
+  const bestDisplay=q._displayOrder.indexOf(bestIndex);
+  document.getElementById("modalSelectedOpt").innerHTML=`<strong>${String.fromCharCode(65+displayIndex)}.</strong> ${q.options[i]}`;
+  document.getElementById("modalFeedback").textContent=q.feedback[i];
+  document.getElementById("modalBestOpt").innerHTML=`<strong>${String.fromCharCode(65+bestDisplay)}.</strong> ${q.options[bestIndex]}`;
+  document.getElementById("modalBestFeedback").textContent=q.feedback[bestIndex];
+  document.getElementById("modalOverlay").classList.remove("hidden");
+}
+
+function closeModal(){
+  document.getElementById("modalOverlay").classList.add("hidden");
+  const btn=document.getElementById("nextBtn");
+  btn.disabled=false;
+  btn.textContent=current===questions.length-1 ? "Generate My CASA Champion Profile →" : "Next Decision →";
+}
+
+function nextQuestion(){
+  if(answers[current]===null)return;
+  if(current<questions.length-1){current++;renderQuestion();}
+  else showResults();
+}
+
+function scoreAssessment(){
+  const totals={}; dimensions.forEach(d=>totals[d]=0);
+  const counts={}; dimensions.forEach(d=>counts[d]=0);
+  let raw=0, points=0;
+
+  answers.forEach((a,qi)=>{
+    const q=questions[qi];
+    const quality=(a===q.best)?100:Math.max(0,100-(Math.abs(a-q.best)*15));
+    raw+=quality;
+    points += (a===q.best)?q.points:Math.round(q.points*quality/100);
+    const primary=dimensions[qi%dimensions.length];
+    totals[primary]+=quality;
+    counts[primary]++;
+  });
+
+  const scores={};
+  dimensions.forEach(d=>scores[d]=Math.round(totals[d]/counts[d]));
+  return {scores,quality:Math.round(raw/questions.length),points};
+}
+
+function levelFor(x){
+  if(x>=90)return "CASA Strategist";
+  if(x>=80)return "CASA Champion";
+  if(x>=70)return "Deposit Growth Leader";
+  if(x>=60)return "Relationship Builder";
+  if(x>=50)return "Emerging CASA Manager";
+  return "CASA Reboot Required";
+}
+
+function interpretation(d,v){
+  const band=v>=85?"strong":v>=70?"positive":v>=60?"developing":"priority";
+  const advice={
+    "Customer Segmentation":"Keep identifying salary, women, pensioner, professional, HNI and other relevant customer groups rather than using one broad pitch.",
+    "Product Matchmaking":"Use customer needs, eligibility and balance/salary characteristics to connect the right customer to the right proposition.",
+    "CASA Strategy":"Keep the focus on sustainable retail funding, active customers and reducing dependence on a few large deposits.",
+    "Relationship Deepening":"Use service, digital channels, cross-sell and convenience to turn accounts into active relationships.",
+    "Commercial Judgement":"Balance customer value, funding economics, concentration and long-term relationship potential.",
+    "Execution":"Convert the strategy into campaigns, employee action, digital outreach and disciplined follow-up."
+  };
+  return `<div class="interpret"><strong>${d}: ${v}/100</strong><p>You show a <strong>${band}</strong> capability here. ${advice[d]}</p></div>`;
+}
+
+function showResults(){
+  const r=scoreAssessment();
+  const vals=Object.values(r.scores);
+  const overall=Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);
+
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("results").classList.remove("hidden");
+  document.getElementById("resultTitle").textContent=`${participant}'s CASA Champion Profile`;
+  document.getElementById("resultSub").textContent=`${branch} • 40-Decision Deposit Growth Challenge`;
+  document.getElementById("overall").textContent=overall;
+  document.getElementById("quality").textContent=r.quality;
+  document.getElementById("level").textContent=levelFor(overall);
+  document.getElementById("points").textContent=r.points;
+
+  const bars=document.getElementById("bars"); bars.innerHTML="";
+  dimensions.forEach(d=>{
+    const v=r.scores[d];
+    bars.innerHTML+=`<div class="barrow"><strong>${d}</strong><div class="bar"><div class="fill" style="width:${v}%"></div></div><strong>${v}</strong></div>`;
+  });
+
+  document.getElementById("interpretations").innerHTML=dimensions.map(d=>interpretation(d,r.scores[d])).join("");
+
+  const tbody=document.getElementById("review"); tbody.innerHTML="";
+  answers.forEach((a,i)=>{
+    const q=questions[i];
+    const signal=a===q.best?"🏆 Champion Choice":(Math.abs(a-q.best)<=1?"🟡 Reasonable":"🔴 Growth Risk");
+    tbody.innerHTML+=`<tr><td>${i+1}</td><td>${q.scenario}</td><td>${signal} — ${String.fromCharCode(65+q._displayOrder.indexOf(a))}. ${q.options[a]}</td><td>${a===q.best?"Ideal CASA approach":"Review the feedback and compare the trade-offs."}</td></tr>`;
+  });
+
+  const sorted=[...dimensions].sort((a,b)=>r.scores[b]-r.scores[a]);
+  const strongest=sorted[0], develop=sorted[sorted.length-1];
+  document.getElementById("finalChallenge").innerHTML=
+    `Your strongest capability is <strong>${strongest}</strong>. Your next development priority is <strong>${develop}</strong>.<br><br>`+
+    `<strong>Branch challenge:</strong> In your next team huddle, identify three retail segments, one relevant proposition for each, one low-cost acquisition channel and one action that will turn new accounts into active relationships.`;
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function restart(){
+  current=0; answers=new Array(questions.length).fill(null);
+  document.getElementById("results").classList.add("hidden");
+  document.getElementById("intro").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
